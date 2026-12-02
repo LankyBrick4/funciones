@@ -1,0 +1,190 @@
+import type { Resource, ResourceCategory } from '../types';
+
+export const resourceCategories: ResourceCategory[] = ['Guías', 'Errores comunes', 'Glosario', 'Consejos de estudio'];
+
+export const resources: Resource[] = [
+  {
+    slug: 'guia-encontrar-dominios',
+    title: 'Guía: cómo encontrar el dominio paso a paso',
+    category: 'Guías',
+    summary: 'Una lista de comprobación para no olvidar ninguna restricción.',
+    minutes: 6,
+    tags: ['dominio', 'raíces', 'denominadores', 'logaritmos'],
+    body: [
+      { kind: 'p', text: 'El dominio de una función dada por una fórmula es el conjunto de valores de x para los que la fórmula tiene sentido. Sigue esta lista en orden.' },
+      {
+        kind: 'ol',
+        items: [
+          'Empieza suponiendo que el dominio es ℝ (todos los números reales).',
+          'Denominadores: iguala cada denominador a 0 y excluye las soluciones.',
+          'Raíces de índice par (cuadrada, cuarta…): exige que lo de adentro sea ≥ 0.',
+          'Logaritmos: exige que el argumento sea > 0 (estrictamente positivo).',
+          'Si hay varias restricciones, el dominio es lo que cumple todas a la vez.',
+        ],
+      },
+      { kind: 'h', text: 'Ejemplo resuelto' },
+      { kind: 'formula', text: 'f(x) = √(x + 1) / (x − 3)' },
+      {
+        kind: 'ul',
+        items: [
+          'Raíz: x + 1 ≥ 0 → x ≥ −1.',
+          'Denominador: x − 3 ≠ 0 → x ≠ 3.',
+          'Como 3 está dentro de [−1, ∞), se excluye. Dominio: [−1, ∞) excepto x = 3, que también se escribe [−1, 3) ∪ (3, ∞).',
+        ],
+      },
+      { kind: 'h', text: 'Para comprobar' },
+      { kind: 'p', text: 'Elige un valor de tu dominio y otro fuera de él, y evalúa la fórmula: el primero debe dar un número real y el segundo debe fallar.' },
+    ],
+  },
+  {
+    slug: 'guia-leer-el-rango',
+    title: 'Guía: leer el rango desde una gráfica',
+    category: 'Guías',
+    summary: 'Proyecta la curva sobre el eje y para encontrar los valores que toma.',
+    minutes: 5,
+    tags: ['rango', 'gráficas'],
+    body: [
+      { kind: 'p', text: 'El rango son todos los valores de y que la gráfica alcanza. Para leerlo, imagina que aplastas la gráfica contra el eje y, como una sombra.' },
+      {
+        kind: 'ol',
+        items: [
+          'Localiza el punto más bajo y el más alto de la curva (si existen).',
+          'Pregúntate si esos puntos pertenecen a la gráfica (punto cerrado) o solo se acercan a ellos (punto abierto).',
+          'Si la curva sigue creciendo o decreciendo sin límite, el rango es no acotado en ese sentido (∞ o −∞).',
+          'Escribe el resultado con intervalos: [a, b] incluye los extremos; (a, b) no los incluye.',
+        ],
+      },
+      { kind: 'h', text: 'Ejemplo' },
+      { kind: 'p', text: 'La parábola f(x) = x² − 4x + 3 tiene vértice en (2, −1) y abre hacia arriba. El punto más bajo es y = −1 y no hay un punto más alto: el rango es [−1, ∞).' },
+    ],
+  },
+  {
+    slug: 'errores-leer-graficas',
+    title: 'Errores comunes al leer gráficas',
+    category: 'Errores comunes',
+    summary: 'Cinco confusiones frecuentes y cómo evitarlas.',
+    minutes: 5,
+    tags: ['gráficas', 'errores', 'puntos abiertos'],
+    body: [
+      { kind: 'h', text: '1. Confundir x con y' },
+      { kind: 'p', text: 'El valor de entrada se lee en el eje horizontal y la salida en el vertical. Para leer f(3), ve a x = 3 y sube o baja hasta la curva.' },
+      { kind: 'h', text: '2. Confundir f(x) = 0 con f(0)' },
+      { kind: 'p', text: 'f(0) es la altura donde la curva corta el eje y. En cambio, resolver f(x) = 0 busca los cortes con el eje x (los ceros).' },
+      { kind: 'h', text: '3. Ignorar puntos abiertos y cerrados' },
+      { kind: 'p', text: 'Un punto cerrado pertenece a la gráfica; uno abierto indica que ese valor no se alcanza. Cambia la respuesta sobre dominio, rango y extremos.' },
+      { kind: 'h', text: '4. Suponer qué pasa fuera de la ventana' },
+      { kind: 'p', text: 'Una gráfica solo muestra una parte. No asumas que la curva sigue igual fuera del recuadro, salvo que la regla lo indique.' },
+      { kind: 'h', text: '5. Creer que "creciente" significa "positiva"' },
+      { kind: 'p', text: 'Una función creciente puede tomar valores negativos (por ejemplo f(x) = x − 10). Creciente habla de cómo cambia, no de si está por encima del eje x.' },
+    ],
+  },
+  {
+    slug: 'errores-operar-funciones',
+    title: 'Errores comunes al operar con funciones',
+    category: 'Errores comunes',
+    summary: 'Trampas de notación y de álgebra que cuestan puntos.',
+    minutes: 6,
+    tags: ['notación', 'composición', 'inversa', 'errores'],
+    body: [
+      { kind: 'ul', items: [
+        'f(a + b) no es f(a) + f(b). Con f(x) = x²: f(1 + 2) = 9, pero f(1) + f(2) = 5.',
+        'f⁻¹(x) no es 1/f(x). El superíndice −1 indica función inversa.',
+        'g∘f no es lo mismo que f∘g: se aplica primero la función de la derecha.',
+        '(x + 1)² no es x² + 1; es x² + 2x + 1.',
+        '√(a + b) no es √a + √b.',
+        '−2² vale −4, pero (−2)² vale 4: usa paréntesis al evaluar con negativos.',
+      ] },
+      { kind: 'p', text: 'Truco: cuando dudes si una igualdad general es cierta, prueba con números pequeños. Un solo contraejemplo basta para descartarla.' },
+    ],
+  },
+  {
+    slug: 'glosario-de-funciones',
+    title: 'Glosario de funciones',
+    category: 'Glosario',
+    summary: 'Los términos esenciales con una definición breve.',
+    minutes: 7,
+    tags: ['glosario', 'definiciones', 'vocabulario'],
+    body: [
+      { kind: 'ul', items: [
+        'Función: regla que asigna a cada elemento del dominio exactamente un elemento del codominio.',
+        'Dominio: conjunto de entradas permitidas.',
+        'Codominio: conjunto de llegada declarado.',
+        'Rango o imagen: valores de salida que realmente se alcanzan.',
+        'Variable independiente: la entrada (x). Variable dependiente: la salida (y).',
+        'Cero (o raíz): valor de x tal que f(x) = 0.',
+        'Creciente / decreciente: la gráfica sube / baja al avanzar hacia la derecha en un intervalo.',
+        'Función par: f(−x) = f(x); simetría respecto del eje y.',
+        'Función impar: f(−x) = −f(x); simetría respecto del origen.',
+        'Inyectiva: entradas distintas tienen salidas distintas.',
+        'Sobreyectiva: el rango coincide con el codominio.',
+        'Biyectiva: inyectiva y sobreyectiva a la vez.',
+        'Periódica: repite su valor cada T unidades, f(x + T) = f(x).',
+        'Composición: (g∘f)(x) = g(f(x)).',
+        'Función inversa: f⁻¹ deshace a f.',
+        'Asíntota: recta a la que la gráfica se acerca sin tocarla (en el límite).',
+        'Continua: se puede trazar su gráfica sin levantar el lápiz (en un intervalo).',
+        'Vértice: punto más alto o más bajo de una parábola.',
+      ] },
+    ],
+  },
+  {
+    slug: 'consejos-practicar-funciones',
+    title: 'Consejos de estudio: cómo practicar funciones',
+    category: 'Consejos de estudio',
+    summary: 'Hábitos pequeños que hacen que las ideas se queden.',
+    minutes: 5,
+    tags: ['estudio', 'práctica', 'hábitos'],
+    body: [
+      { kind: 'ol', items: [
+        'Cambia de representación: si tienes una fórmula, haz una tabla y esboza la gráfica; si tienes una gráfica, intenta escribir la regla.',
+        'Explícalo con tus palabras: si no puedes explicar por qué x = 3 no está en el dominio, repasa esa idea.',
+        'Practica poco y seguido: 15 minutos diarios rinden más que dos horas el día anterior al examen.',
+        'Verifica tus respuestas: sustituye un valor, usa una gráfica o compón con la inversa para comprobar.',
+        'Aprende de los errores: anota cuál fue y escribe cómo lo detectarás la próxima vez (el modo Caza de errores ayuda).',
+      ] },
+    ],
+  },
+  {
+    slug: 'consejos-preparar-examen',
+    title: 'Consejos de estudio: preparar un examen de funciones',
+    category: 'Consejos de estudio',
+    summary: 'Un plan sencillo para la semana previa.',
+    minutes: 4,
+    tags: ['examen', 'estudio', 'plan'],
+    body: [
+      { kind: 'ul', items: [
+        'Días 1–2: repasa definiciones y notación (dominio, rango, evaluación).',
+        'Días 3–4: practica gráficas y transformaciones; usa el laboratorio para comprobar tus predicciones.',
+        'Día 5: composición e inversa; comprueba siempre con f(f⁻¹(x)) = x.',
+        'Día 6: simulacro con tiempo; resuelve primero lo que dominas.',
+        'Día 7: descansa, repasa solo tus errores frecuentes y duerme bien.',
+      ] },
+      { kind: 'p', text: 'Ajusta el plan al tiempo que tengas: lo importante es tener una rutina y revisar tus errores.' },
+    ],
+  },
+  {
+    slug: 'guia-del-enunciado-a-la-regla',
+    title: 'Guía: del enunciado a la regla de una función',
+    category: 'Guías',
+    summary: 'Cómo traducir un problema en palabras a una fórmula f(x).',
+    minutes: 6,
+    tags: ['modelado', 'problemas', 'fórmulas'],
+    body: [
+      { kind: 'ol', items: [
+        'Identifica la entrada (qué variable eliges) y la salida (qué variable resulta).',
+        'Describe con palabras qué se hace a la entrada para obtener la salida.',
+        'Escribe esa descripción con símbolos: f(x) = …',
+        'Piensa en el dominio razonable del contexto (por ejemplo, el tiempo no es negativo).',
+        'Comprueba con un valor sencillo.',
+      ] },
+      { kind: 'h', text: 'Ejemplo' },
+      { kind: 'p', text: 'Un taxi cobra 3 de tarifa inicial más 2 por cada kilómetro. Entrada: kilómetros x. Salida: precio. Regla:' },
+      { kind: 'formula', text: 'f(x) = 2x + 3,  con x ≥ 0' },
+      { kind: 'p', text: 'Comprobación: para 0 km el precio es 3 (la tarifa inicial) y para 5 km es 2·5 + 3 = 13.' },
+    ],
+  },
+];
+
+export function getResource(slug: string | undefined): Resource | undefined {
+  return resources.find((r) => r.slug === slug);
+}

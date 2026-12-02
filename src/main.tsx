@@ -1,0 +1,24 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+import { AuthProvider } from './context/AuthContext';
+import { ProgressProvider } from './context/ProgressContext';
+import './styles/base.css';
+import './styles/components.css';
+import './styles/pages.css';
+
+const container = document.getElementById('root');
+if (!container) throw new Error('No se encontró el elemento #root');
+
+createRoot(container).render(
+  <StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <ProgressProvider>
+          <App />
+        </ProgressProvider>
+      </AuthProvider>
+    </BrowserRouter>
+  </StrictMode>,
+);
